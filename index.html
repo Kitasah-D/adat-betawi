@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Adam & Hawa</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:'Times New Roman',Times,serif;background:#fdf8f2;display:flex;flex-direction:column;align-items:center}
+body.kunci{overflow:hidden;height:100dvh}
+img{max-width:100%;display:block}
+.curly{font-family:'Rolling Pen Curly','Great Vibes',cursive;color:#721d27;font-weight:400}
+.tnr{font-family:'Times New Roman',Times,serif}
+
+/* 1. COVER - TANPA PETASAN */
+#cover{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:center;background:#000;
+transition:opacity 2s ease} /* transisi memudar 2 detik */
+#cover.hilang{opacity:0;visibility:hidden;pointer-events:none}
+.cover-box{position:relative;width:min(100vw,430px);width:min(100vw,calc(100dvh*9/16),430px);height:min(100dvh,calc(min(100vw,430px)*16/9));aspect-ratio:9/16;overflow:hidden;background:#000}
+.cover-box>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-teks{position:absolute;top:6%;left:0;right:0;text-align:center;z-index:3;padding:0 20px}
+.cover-teks small{letter-spacing:3px;color:#721d27;font-size:14px}
+.cover-teks h1{font-size:54px;line-height:1.1;margin:6px 0 14px;text-shadow:0 2px 10px rgba(255,255,255,.6)}
+.kepada{color:#b08968;font-size:16px;line-height:1.6;text-shadow:0 1px 6px rgba(255,255,255,.7)}
+.kepada b{font-size:19px}
+.bingkai-pintu{position:absolute;bottom:14.5%;left:50%;transform:translateX(-50%);width:20%;height:15%;z-index:4;cursor:pointer;perspective:800px;background:radial-gradient(circle,#fff3d1 20%,#d4a359);border:4px solid #1f6b4a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pintu{position:absolute;top:0;width:50%;height:100%;background:#27512e;border:2px solid #1a3d21;transition:transform 1s ease;display:flex;align-items:center;overflow:hidden}
+.pintu::before,.pintu::after{content:"";position:absolute;left:6px;right:6px;height:42%;border:2px solid #1a3d21;background:repeating-linear-gradient(to bottom,#2f6138 0 3px,#173a1f 3px 6px)}
+.pintu::before{top:7px}.pintu::after{bottom:7px}
+.pintu-kiri{left:0;transform-origin:left;justify-content:flex-end;padding-right:5px}
+.pintu-kanan{right:0;transform-origin:right;justify-content:flex-start;padding-left:5px}
+.gagang{width:5px;height:18px;background:#d4af37;border-radius:4px;z-index:2}
+.instruksi{position:absolute;bottom:-48px;width:60px;left:50%;transform:translateX(-50%);text-align:center;font-size:30px;animation:ketuk 1s infinite}
+@keyframes ketuk{50%{transform:translateX(-50%) translateY(-8px) scale(.92)}}
+.terbuka .pintu-kiri{transform:rotateY(115deg)}
+.terbuka .pintu-kanan{transform:rotateY(-115deg)}
+.terbuka .instruksi{display:none}
+.ketuk-pintu{position:absolute;bottom:2.5%;left:0;right:0;text-align:center;z-index:3;color:#b08968;font-size:14px;text-shadow:0 1px 6px rgba(255,255,255,.8)}
+
+/* ISI */
+#isi{width:min(100vw,430px);margin:0 auto;color:#3b2210;overflow:hidden}
+section{padding:56px 24px;text-align:center;position:relative;width:100%}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.muncul{opacity:1;transform:translateY(0)}
+.slide-video{padding:0;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:100dvh}
+.slide-video video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 3. LATAR PANJANG DARI SAVE THE DATE SAMPAI RSVP */
+.latar-panjang{
+  background:url('Lb.png') top center / 100% auto repeat-y;
+  background-color:#fdf8f2;
+}
+.latar-panjang section{background:transparent}
+.kartu-putih{background:rgba(255,255,255,.92);border-radius:20px;padding:24px 18px;box-shadow:0 10px 25px rgba(0,0,0,.07)}
+
+/* SAVE THE DATE */
+#save-date h2{font-size:52px}
+.counting{display:flex;justify-content:center;gap:8px;margin:24px 0;color:#721d27}
+.counting div{border:1px solid #721d27;border-radius:14px;flex:1;padding:12px 4px;color:#721d27;background:rgba(255,255,255,.85)}
+.counting b{font-size:26px;display:block}
+.counting span{font-size:12px}
+.btn{display:inline-block;background:#721d27;color:#fff;padding:13px 28px;border:none;border-radius:30px;cursor:pointer;text-decoration:none;font-size:16px;margin-top:18px;font-family:'Times New Roman',serif}
+
+/* LOVE STORY */
+.panel-renda{background:rgba(255,255,255,.95);border:2px dashed #e8c9ce;border-radius:24px;padding:36px 14px 24px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+#love-story h2{font-size:52px}
+.jalur-wrap{position:relative;height:1250px;margin-top:10px}
+#jalurSvg{position:absolute;inset:0;width:100%;height:100%}
+#hatiJalan{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;color:#721d27;font-size:22px;z-index:5}
+.titik{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;background:#721d27;color:#fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;z-index:4}
+.titik span{transform:rotate(45deg);font-size:15px}
+.kartu-cerita{position:absolute;width:42%;background:#fff;border:1px solid #f0d9dc;border-radius:16px;padding:14px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.07);opacity:0;transition:all .8s ease;z-index:3}
+.kartu-cerita.kiri{left:0;transform:translateX(-24px)}
+.kartu-cerita.kanan{right:0;transform:translateX(24px)}
+.kartu-cerita.muncul{opacity:1;transform:translateX(0)}
+.kartu-cerita h3{color:#721d27;font-size:19px}
+.kartu-cerita small{color:#721d27;font-weight:bold}
+.kartu-cerita p{font-size:14px;line-height:1.55;margin-top:6px}
+.hati-besar{font-size:54px;color:#721d27;animation:denyut 1.2s infinite;line-height:1}
+@keyframes denyut{50%{transform:scale(1.22)}}
+@keyframes muncul{from{opacity:0;transform:translateY(-14px)}to{opacity:1}}
+
+/* GIFT */
+#gift h2{font-size:52px}
+#gift>p{line-height:1.7;font-size:16px;margin:14px 0 22px}
+.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kotak{border:2px solid #721d27;color:#721d27;background:#fff8f8;border-radius:18px;padding:20px 10px;cursor:pointer;font-size:17px;font-family:'Times New Roman',serif}
+.isi-gift{display:none;margin-top:16px;background:#fff8f8;border:1px solid #e8c9ce;border-radius:18px;padding:18px;text-align:left;line-height:1.7}
+.isi-gift.buka{display:block;animation:muncul .5s both}
+.salin{background:#721d27;color:#fff;border:none;border-radius:20px;padding:8px 18px;cursor:pointer;margin:6px 0 14px;font-family:'Times New Roman',serif}
+
+/* GALERI */
+#galeri h2{font-size:52px}
+.galeri-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.galeri-grid img{width:100%;height:190px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+
+/* RSVP - TANPA PNG */
+#rsvp h2{font-size:56px}
+.doa{font-style:italic;line-height:1.8;font-size:16px;margin:16px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-family:'Times New Roman',serif;font-size:16px;background:#fff}
+
+/* PENUTUP */
+#penutup{padding-bottom:90px}
+#penutup h2{font-size:52px;line-height:1.15}
+#btn-musik{position:fixed;bottom:20px;right:max(20px,calc(50vw - 195px));z-index:2000;width:48px;height:48px;border-radius:50%;border:none;background:#721d27;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:putar 4s linear infinite}
+#btn-musik.mati{animation:none;opacity:.6}
+@keyframes putar{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body class="kunci">
+
+<div id="cover"><div class="cover-box">
+  <video src="Cover1.mp4" autoplay muted loop playsinline></video>
+  <div class="cover-teks">
+    <small class="tnr">The Wedding Of</small>
+    <h1 class="curly">Adam &amp; Hawa</h1>
+    <p class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b>Tamu Undangan</b></p>
+  </div>
+  <div class="bingkai-pintu" id="pintu" onclick="bukaUndangan()">
+    <div class="pintu pintu-kiri"><div class="gagang"></div></div>
+    <div class="pintu pintu-kanan"><div class="gagang"></div></div>
+    <div class="instruksi">👆</div>
+  </div>
+  <p class="ketuk-pintu">Ketuk pintu untuk membuka undangan</p>
+</div></div>
+
+<main id="isi">
+
+<section class="slide-video"><video id="video1" src="1.mp4" muted loop playsinline preload="auto"></video></section>
+<section class="slide-video reveal"><video src="2.mp4" autoplay muted loop playsinline></video></section>
+
+<!-- LATAR PANJANG MULAI DARI SINI -->
+<div class="latar-panjang">
+
+<section id="save-date" class="reveal"><div class="kartu-putih">
+  <h2 class="curly">Save The Date</h2>
+  <div class="counting tnr"><div><b id="hari">0</b><span>Hari</span></div><div><b id="jam">0</b><span>Jam</span></div><div><b id="menit">0</b><span>Menit</span></div><div><b id="detik">0</b><span>Detik</span></div></div>
+  <div class="tnr" style="line-height:1.8;font-size:17px"><b>Akad &amp; Resepsi</b><br>Minggu, 28 Agustus 2028<br>Di Tempat "..."<br>Jl. Lily Indah No. 45, RT 004/RW 008, Kel. Sukamaju,<br>Kec. Cilandak, Kota Jakarta Selatan, DKI Jakarta</div>
+  <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jl.+Lily+Indah+No.+45+RT+004+RW+008+Sukamaju+Cilandak+Jakarta+Selatan">📍 Lihat Peta</a>
+</div></section>
+
+<section id="love-story" class="reveal"><div class="panel-renda">
+  <h2 class="curly">Love Story</h2>
+  <div class="jalur-wrap" id="jalurWrap">
+    <svg id="jalurSvg" viewBox="0 0 360 1250" preserveAspectRatio="none">
+      <path d="M180,20 C60,180 300,320 180,480 C60,640 300,780 180,940 C120,1030 180,1100 180,1180" fill="none" stroke="#ddd" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round"/>
+      <path id="jalur" d="M180,20 C60,180 300,320 180,480 C60,640 300,780 180,940 C120,1030 180,1100 180,1180" fill="none" stroke="#222" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round"/>
+    </svg>
+    <div id="hatiJalan">♥</div>
+    <div class="titik" style="left:50%;top:40px"><span>♥</span></div>
+    <div class="kartu-cerita kiri tnr" style="top:70px"><h3>Awal Bertemu</h3><small>[Tahun]</small><p>[Cerita singkat 2-3 kalimat tentang awal bertemu.]</p></div>
+    <div class="titik" style="left:50%;top:430px"><span>♥</span></div>
+    <div class="kartu-cerita kanan tnr" style="top:460px"><h3>Relationship</h3><small>[Tanggal]</small><p>[Cerita singkat 2-3 kalimat saat mulai berhubungan.]</p></div>
+    <div class="titik" style="left:50%;top:820px"><span>♥</span></div>
+    <div class="kartu-cerita kiri tnr" style="top:850px"><h3>Komitmen</h3><small>[Tanggal Pernikahan]</small><p>[Cerita singkat 2-3 kalimat tentang komitmen menuju pernikahan.]</p></div>
+    <div style="position:absolute;left:0;right:0;top:1100px;text-align:center"><div class="hati-besar">♥</div><p class="curly" style="font-size:34px">Menuju Hari Bahagia Kami</p></div>
+  </div>
+</div></section>
+
+<section id="gift" class="reveal"><div class="kartu-putih">
+  <h2 class="curly">Wedding Gift</h2>
+  <p class="tnr">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun, jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless melalui tautan atau nomor rekening di bawah ini.</p>
+  <div class="pilihan tnr"><button class="kotak" onclick="bukaGift('amplop')"br>Amplop Digital</button><button class="kotak" onclick="bukaGift('kado')"br>Kado Special</button></div>
+  <div class="isi-gift tnr" id="amplop"><b>BCA - Adam</b><br><span id="norek1">1234567890</span><br><button class="salin" onclick="salin('norek1')">Salin Nomor</button><br><b>BCA - Hawa</b><br><span id="norek2">0987654321</span><br><button class="salin" onclick="salin('norek2')">Salin Nomor</button></div>
+  <div class="isi-gift tnr" id="kado"><b>Alamat Kirim Kado</b><br><span id="alamatKado">Adam &amp; Hawa, Jl. Lily Indah No. 45, RT 004/RW 008, Kel. Sukamaju, Kec. Cilandak, Kota Jakarta Selatan, DKI Jakarta</span><br><button class="salin" onclick="salin('alamatKado')">Salin Alamat</button></div>
+</div></section>
+
+<section id="galeri" class="reveal"><div class="kartu-putih">
+  <h2 class="curly">Galeri</h2>
+  <p class="tnr">Momen bahagia kami berdua</p>
+  <div class="galeri-grid">
+    <img src="1.JPG" alt="Galeri 1">
+    <img src="2.JPG" alt="Galeri 2">
+    <img src="3.JPG" alt="Galeri 3">
+    <img src="4.JPG" alt="Galeri 4">
+  </div>
+</div></section>
+
+<section id="rsvp" class="reveal"><div class="kartu-putih">
+  <h2 class="curly">RSVP</h2>
+  <h3 class="tnr" style="color:#721d27">Do'a Untuk Pengantin</h3>
+  <p class="doa tnr">"Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, dan mengumpulkan kalian berdua dalam kebaikan"<br><b>[HR. Abu Daud]</b></p>
+  <form class="tnr" onsubmit="kirimRSVP(event)"><input id="nama" placeholder="Nama lengkap" required>
+  <select id="hadir" required><option value="">Konfirmasi Kehadiran</option><option>Hadir</option><option>Berhalangan</option></select>
+  <input id="jumlah" type="number" min="1" max="3" placeholder="Jumlah tamu">
+  <textarea id="ucapan" rows="3" placeholder="Tulis ucapan untuk pengantin..."></textarea>
+  <button class="btn" type="submit">Konfirmasi &amp; Kirim Ucapan</button></form>
+</div></section>
+
+<section id="penutup" class="reveal"><div class="kartu-putih">
+  <p class="tnr" style="letter-spacing:3px;font-size:12px">TERIMA KASIH</p>
+  <h2 class="curly" style="margin:14px 0">Adam &amp; Hawa</h2>
+  <p class="tnr" style="line-height:1.8;font-size:16px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+  <p class="tnr" style="margin-top:16px;line-height:1.7">Dengan penuh cinta,<br><b>Bride &amp; Groom</b><br>Adam &amp; Hawa</p>
+  <p class="curly" style="font-size:36px;margin-top:14px">Sampai Jumpa di Hari Bahagia Kami ♥</p>
+</div></section>
+
+</div>
+</main>
+
+<audio id="musik" src="1.mp3" loop preload="auto"></audio>
+<button id="btn-musik" class="mati" onclick="toggleMusik(event)">🎵</button>
+
+<script>
+const musik=document.getElementById('musik'),btnMusik=document.getElementById('btn-musik');let musikMain=false;
+function mulaiMusik(){if(musikMain)return;musik.play().then(()=>{musikMain=true;btnMusik.classList.remove('mati');btnMusik.textContent='🎶'}).catch(()=>{})}
+function toggleMusik(e){e.stopPropagation();if(musik.paused){musik.play();musikMain=true;btnMusik.classList.remove('mati');btnMusik.textContent='🎶'}else{musik.pause();btnMusik.classList.add('mati');btnMusik.textContent='🔇'}}
+
+// PINTU: TERBUKA, 2 DETIK MEMUDAR KE SLIDE BERIKUTNYA
+let sudahDiklik=false;
+function bukaUndangan(){if(sudahDiklik)return;sudahDiklik=true;mulaiMusik();
+document.getElementById('pintu').classList.add('terbuka');
+const v1=document.getElementById('video1');v1.currentTime=0;v1.play().catch(()=>{});
+setTimeout(()=>{document.getElementById('cover').classList.add('hilang');document.body.classList.remove('kunci');window.scrollTo(0,0)},2000)}
+
+const target=new Date('2028-08-28T09:00:00+07:00');
+setInterval(()=>{let s=Math.max(0,(target-new Date())/1000|0);hari.textContent=s/86400|0;jam.textContent=s%86400/3600|0;menit.textContent=s%3600/60|0;detik.textContent=s%60},1000);
+const obsReveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('muncul')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(s=>obsReveal.observe(s));
+const jalur=document.getElementById('jalur'),wrap=document.getElementById('jalurWrap'),hati=document.getElementById('hatiJalan');
+const panjang=jalur.getTotalLength();
+const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+defs.innerHTML='<clipPath id="clipJalur"><path id="clipPath" d="'+jalur.getAttribute('d')+'" fill="none" stroke="#000" stroke-width="30"/></clipPath>';
+jalur.parentNode.prepend(defs);jalur.setAttribute('clip-path','url(#clipJalur)');
+const clipPath=document.getElementById('clipPath');
+clipPath.style.strokeDasharray=panjang;clipPath.style.strokeDashoffset=panjang;
+let raf=false;
+function updateJalur(){raf=false;const r=wrap.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));clipPath.style.strokeDashoffset=panjang*(1-p);const t=jalur.getPointAtLength(panjang*p);hati.style.left=(t.x/360*wrap.clientWidth)+'px';hati.style.top=(t.y/1250*wrap.clientHeight)+'px'}
+addEventListener('scroll',()=>{if(!raf){raf=true;requestAnimationFrame(updateJalur)}},{passive:true});updateJalur();
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('muncul')}),{threshold:.35});
+document.querySelectorAll('.kartu-cerita').forEach(k=>obs.observe(k));
+function bukaGift(id){document.querySelectorAll('.isi-gift').forEach(x=>{if(x.id!==id)x.classList.remove('buka')});document.getElementById(id).classList.toggle('buka')}
+function salin(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Berhasil disalin!')}
+function kirimRSVP(e){e.preventDefault();const teks=`Halo Adam & Hawa, saya ${nama.value}. Konfirmasi: ${hadir.value} (${jumlah.value||1} orang). Ucapan: ${ucapan.value}`;window.open('https://wa.me/6281234567890?text='+encodeURIComponent(teks),'_blank')}
+</script>
+</body>
+</html>
